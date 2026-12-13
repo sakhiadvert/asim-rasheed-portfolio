@@ -226,10 +226,10 @@ export function HeroStage() {
             {/* Architectural Syne ExtraBold 800 Backdrop Outline Text (Counter-Parallax) */}
             <motion.div
               style={{ x: backdropX, y: backdropY }}
-              className="absolute inset-x-0 top-[18%] flex flex-col items-center justify-center select-none sm:top-[16%]"
+              className="absolute inset-x-0 top-[22%] flex max-w-full flex-col items-center justify-center overflow-hidden px-2 select-none sm:top-[18%] md:top-[16%] md:overflow-visible md:px-0"
             >
               <span
-                className="text-center text-[clamp(3.3rem,11.8vw,9.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.03em]"
+                className="text-center text-[clamp(2.05rem,10vw,3.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] md:text-[clamp(3.3rem,11.8vw,9.4rem)] md:leading-[0.86] md:tracking-[-0.03em]"
                 style={{
                   fontFamily: "var(--font-syne), sans-serif",
                   fontWeight: 800,
@@ -241,7 +241,7 @@ export function HeroStage() {
                 ASIM
               </span>
               <span
-                className="text-center text-[clamp(3.3rem,11.8vw,9.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.03em]"
+                className="text-center text-[clamp(2.05rem,10vw,3.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.05em] md:text-[clamp(3.3rem,11.8vw,9.4rem)] md:leading-[0.86] md:tracking-[-0.03em]"
                 style={{
                   fontFamily: "var(--font-syne), sans-serif",
                   fontWeight: 800,
