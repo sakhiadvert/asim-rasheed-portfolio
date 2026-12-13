@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *),
+    &:where(:root:not(:has(> head > meta[name="color-scheme"])) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: #FF5500;
+  --font-display: var(--font-syne), var(--font-jakarta), sans-serif;
+  --font-backdrop: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #F5F3EF;
+  --bg-dark: #0D0D0D;
+  --surface-light: #FFFFFF;
+  --surface-dark: #171717;
+  --surface-subtle-light: #EAE6DF;
+  --surface-subtle-dark: #202020;
+  --text-light: #141414;
+  --text-dark: #F5F3EF;
+  --text-muted-light: #5C5953;
+  --text-muted-dark: #A09B93;
+  --border-light: rgba(20, 20, 20, 0.1);
+  --border-dark: rgba(245, 243, 239, 0.12);
+  --border-strong-light: rgba(20, 20, 20, 0.22);
+  --border-strong-dark: rgba(245, 243, 239, 0.24);
+  --glass-light: rgba(245, 243, 239, 0.76);
+  --glass-dark: rgba(13, 13, 13, 0.76);
+  --glass-card-light: rgba(255, 255, 255, 0.82);
+  --glass-card-dark: rgba(23, 23, 23, 0.82);
+
+  /* Fallback tokens before @supports light-dark() */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --glass-bg: var(--glass-light);
+  --glass-card: var(--glass-card-light);
+  --hero-wordmark-fill: rgba(20, 20, 20, 0.045);
+  --hero-wordmark-stroke: rgba(20, 20, 20, 0.22);
+  --accent: #FF5500;
+  --accent-soft: rgba(255, 85, 0, 0.12);
+
+  --scrollbar-track: #E8E4DC;
+  --scrollbar-thumb: #999389;
+
+  accent-color: #FF5500;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --glass-bg: var(--glass-dark);
+    --glass-card: var(--glass-card-dark);
+    --hero-wordmark-fill: rgba(245, 243, 239, 0.055);
+    --hero-wordmark-stroke: rgba(255, 255, 255, 0.16);
+    --accent-soft: rgba(255, 85, 0, 0.16);
+    --scrollbar-track: #171717;
+    --scrollbar-thumb: #4B4843;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --glass-bg: light-dark(var(--glass-light), var(--glass-dark));
+    --glass-card: light-dark(var(--glass-card-light), var(--glass-card-dark));
+    --hero-wordmark-fill: light-dark(rgba(20, 20, 20, 0.045), rgba(245, 243, 239, 0.055));
+    --hero-wordmark-stroke: light-dark(rgba(20, 20, 20, 0.22), rgba(255, 255, 255, 0.16));
+    --accent-soft: light-dark(rgba(255, 85, 0, 0.12), rgba(255, 85, 0, 0.16));
+    --scrollbar-track: light-dark(#E8E4DC, #171717);
+    --scrollbar-thumb: light-dark(#999389, #4B4843);
+  }
+}
+
+/* Reflect meta[name="color-scheme"] override in CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback for browsers without light-dark() when manually overridden */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --glass-bg: var(--glass-dark);
+    --glass-card: var(--glass-card-dark);
+    --hero-wordmark-fill: rgba(245, 243, 239, 0.055);
+    --hero-wordmark-stroke: rgba(255, 255, 255, 0.16);
+    --accent-soft: rgba(255, 85, 0, 0.16);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-subtle: var(--surface-subtle-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --glass-bg: var(--glass-light);
+    --glass-card: var(--glass-card-light);
+    --hero-wordmark-fill: rgba(20, 20, 20, 0.045);
+    --hero-wordmark-stroke: rgba(20, 20, 20, 0.22);
+    --accent-soft: rgba(255, 85, 0, 0.12);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+::selection {
+  background-color: rgba(255, 85, 0, 0.26);
+  color: var(--text);
+}
+
+/* Native Modal Dialog Scroll Containment & Backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+/* Marquee Keyframes */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Orbit ring gentle rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: slow-spin 36s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: slow-spin 48s linear infinite reverse;
+}
+
+/* Form Validation After Interaction (:user-invalid / :user-valid + fallback) */
+.field-control {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.16);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #E53935;
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.14);
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: #16A34A;
+}
+
+.field-error-msg {
+  display: none;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+/* Visually hidden accessibility utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle architectural grid overlay */
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+}
