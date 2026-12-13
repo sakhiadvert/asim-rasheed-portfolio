@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArchiveNoteStrip } from "@/components/ArchiveNoteStrip";
 import { EraComparisonSpotlight } from "@/components/EraComparisonSpotlight";
+import { FlagshipNewsroomCard } from "@/components/FlagshipNewsroomCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectLightbox } from "@/components/ProjectLightbox";
 import {
@@ -188,6 +189,15 @@ export default function WorkPage() {
           })}
         </div>
       </div>
+
+      {/* Flagship AI System Card */}
+      {activeEra !== "Before AI" &&
+        (activeCategory === "All" ||
+          activeCategory === "Generative AI & UGC") && (
+          <div className="mt-7">
+            <FlagshipNewsroomCard />
+          </div>
+        )}
 
       {/* Uniform 1:1 Square Grid */}
       {filteredProjects.length === 0 ? (

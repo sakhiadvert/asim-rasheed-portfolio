@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { HeroStage } from "@/components/HeroStage";
 import { ClientMarquee } from "@/components/ClientMarquee";
 import { EraComparisonSpotlight } from "@/components/EraComparisonSpotlight";
+import { FlagshipNewsroomCard } from "@/components/FlagshipNewsroomCard";
 import { ArchiveNoteStrip } from "@/components/ArchiveNoteStrip";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectLightbox } from "@/components/ProjectLightbox";
@@ -155,6 +156,13 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+
+        {/* Flagship AI System Card (Featured in All & AI & Hybrid) */}
+        {selectedEra !== "Before AI" && (
+          <div className="mt-7">
+            <FlagshipNewsroomCard />
+          </div>
+        )}
 
         {/* Uniform 1:1 Square Bento Grid */}
         <motion.div
