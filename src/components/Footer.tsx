@@ -17,7 +17,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
-              Senior Visual Designer crafting broadcast motion systems, 3D CGI
+              Visual Designer crafting broadcast motion systems, 3D CGI
               worlds, UI/UX products, and Generative AI performance stories.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">

@@ -216,10 +216,10 @@ export default function HomePage() {
                 Let&apos;s Connect
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Open to Senior Creative Roles &amp; Select Collaborations.
+                Open to Creative Roles &amp; Select Collaborations.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                Available for senior visual direction, motion systems, 3D CGI,
+                Available for visual direction, motion systems, 3D CGI,
                 and Generative AI production globally.
               </p>
             </div>

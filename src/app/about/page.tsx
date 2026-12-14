@@ -37,7 +37,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-            I&apos;m Asim Rasheed — a Senior Visual Designer and Animation
+            I&apos;m Asim Rasheed — a Visual Designer and Animation
             Artist based in Lahore, Pakistan. Starting in live broadcast news
             at DIN News and SBN TV before scaling into product UX at SwipeHalal
             and international agency campaigns at IDM, my work blends broadcast

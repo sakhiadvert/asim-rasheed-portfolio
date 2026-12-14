@@ -318,7 +318,7 @@ export default function ContactPage() {
         <div className="inline-flex items-center gap-2 rounded-full border border-[#FF5500]/35 bg-[var(--accent-soft)] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#FF5500]">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF5500]" />
           <span>
-            Open to Senior Creative Roles &amp; Select Collaborations • Global /
+            Open to Creative Roles &amp; Select Collaborations • Global /
             Remote
           </span>
         </div>
@@ -327,7 +327,7 @@ export default function ContactPage() {
           Let&apos;s Connect
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-          Whether you&apos;re hiring for a senior creative role, exploring a
+          Whether you&apos;re hiring for a creative role, exploring a
           multidisciplinary collaboration, or discussing a visual
           production—I&apos;d love to hear from you.
         </p>

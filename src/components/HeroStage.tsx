@@ -473,7 +473,7 @@ export function HeroStage() {
           collide.
         </h1>
         <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
-          Asim Rasheed — Senior Visual Designer
+          Asim Rasheed — Visual Designer
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">

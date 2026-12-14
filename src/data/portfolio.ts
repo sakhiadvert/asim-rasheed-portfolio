@@ -513,7 +513,7 @@ export const WORKFLOW_STEPS = [
 export const CAREER_TIMELINE = [
   {
     period: "2021 – Present",
-    role: "Senior Graphic Designer & Animation Artist",
+    role: "Graphic Designer & Animation Artist",
     company: "IDM",
     location: "Lahore, Pakistan",
     highlight:
