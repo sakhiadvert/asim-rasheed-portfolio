@@ -667,7 +667,7 @@ export default function ContactPage() {
                       required
                       minLength={2}
                       autoComplete="name"
-                      placeholder="Alex Mercer"
+                      placeholder="Asim Rasheed"
                       aria-describedby="name-hint"
                       data-error="name-error"
                       className="field-control mt-2 w-full rounded-xl px-4 py-3 text-sm"
@@ -706,7 +706,7 @@ export default function ContactPage() {
                       type="email"
                       required
                       autoComplete="email"
-                      placeholder="alex@studio.com"
+                      placeholder="asim@studio.com"
                       aria-describedby="email-hint"
                       data-error="email-error"
                       className="field-control mt-2 w-full rounded-xl px-4 py-3 text-sm"
