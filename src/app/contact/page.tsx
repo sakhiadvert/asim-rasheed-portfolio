@@ -17,9 +17,9 @@ import {
 } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 
-const PHONE_NUMBER = "+92 322 6039494";
-const PHONE_HREF = "tel:+923226039494";
-const WHATSAPP_URL = "https://wa.me/923226039494";
+const PHONE_NUMBER = "0315 3769361";
+const PHONE_HREF = "tel:+923153769361";
+const WHATSAPP_URL = "https://wa.me/923153769361";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||

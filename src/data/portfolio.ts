@@ -631,8 +631,8 @@ export const EDUCATION = {
 
 export const CONTACT_INFO = {
   email: "asim71112@gmail.com",
-  phone: "+92 322 6039494",
-  phoneHref: "tel:+923226039494",
+  phone: "0315 3769361",
+  phoneHref: "tel:+923153769361",
   location: "Lahore, Pakistan",
   linkedin: "https://www.linkedin.com/in/asim71112",
   linkedinDisplay: "linkedin.com/in/asim71112",
