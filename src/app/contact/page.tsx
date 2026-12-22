@@ -448,38 +448,13 @@ export default function ContactPage() {
             </div>
           </a>
 
-          {/* Quick Profiles & Resume */}
+          {/* Quick Credentials & Resume */}
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-              Profiles &amp; Credentials
+              Credentials &amp; Resume
             </p>
 
-            <div className="mt-4 space-y-3">
-              <a
-                href={CONTACT_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5 transition-colors hover:border-[#FF5500]"
-              >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] font-display text-sm font-extrabold text-[#FF5500]">
-                    in
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text)] group-hover:text-[#FF5500]">
-                      LinkedIn
-                    </p>
-                    <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                      {CONTACT_INFO.linkedinDisplay}
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight
-                  className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF5500]"
-                  aria-hidden="true"
-                />
-              </a>
-
+            <div className="mt-4">
               <a
                 href="/Asim-Rasheed-Resume.pdf"
                 download="Asim-Rasheed-Resume.pdf"

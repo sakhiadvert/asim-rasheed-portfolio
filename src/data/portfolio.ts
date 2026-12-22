@@ -683,8 +683,6 @@ export const CONTACT_INFO = {
   phone: "0315 3769361",
   phoneHref: "tel:+923153769361",
   location: "Lahore, Pakistan",
-  linkedin: "https://www.linkedin.com/in/asim71112",
-  linkedinDisplay: "linkedin.com/in/asim71112",
   artstation: "https://sakhi.artstation.com/",
   artstationDisplay: "sakhi.artstation.com",
 };

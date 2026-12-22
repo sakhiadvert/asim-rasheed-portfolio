@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 
 export function Footer() {
@@ -92,17 +92,6 @@ export function Footer() {
               <li className="inline-flex items-center gap-2.5 text-[var(--text-muted)]">
                 <MapPin className="h-4 w-4 text-[#FF5500]" aria-hidden="true" />
                 <span>{CONTACT_INFO.location}</span>
-              </li>
-              <li>
-                <a
-                  href={CONTACT_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-[var(--text)] transition-colors hover:text-[#FF5500]"
-                >
-                  <span>{CONTACT_INFO.linkedinDisplay}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
               </li>
             </ul>
           </div>
