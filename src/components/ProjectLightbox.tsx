@@ -170,8 +170,8 @@ function LightboxContent({
 
     const videos: MediaEntry[] = project.videos.map((v, i) => ({
       kind: "video",
-      id: `video-${i}`,
-      label: `Video ${String(i + 1).padStart(2, "0")}`,
+      id: v.id || `video-${i}`,
+      label: v.title || `Video ${String(i + 1).padStart(2, "0")}`,
       url: v.url,
       embedUrl: getYouTubeEmbedUrl(v.url),
       aspect: v.aspect,
@@ -409,12 +409,12 @@ function LightboxContent({
           <div className="flex items-center justify-center rounded-2xl border border-white/10 bg-black p-2 sm:p-3">
             {activeMedia?.kind === "video" ? (
               activeMedia.aspect === "9:16" ? (
-                <div className="relative mx-auto aspect-[9/16] h-[min(58vh,520px)] overflow-hidden rounded-xl bg-black shadow-2xl">
+                <div className="relative mx-auto aspect-[9/16] h-[min(72vh,640px)] max-h-[80vh] max-w-full overflow-hidden rounded-xl bg-black shadow-2xl">
                   <iframe
                     key={activeMedia.embedUrl}
                     src={activeMedia.embedUrl}
                     title={`${project.title} — ${activeMedia.label}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="h-full w-full border-0"
@@ -426,7 +426,7 @@ function LightboxContent({
                     key={activeMedia.embedUrl}
                     src={activeMedia.embedUrl}
                     title={`${project.title} — ${activeMedia.label}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="h-full w-full border-0"

@@ -7,6 +7,8 @@ export type ProjectCategory =
 export type ProjectEra = "All" | "AI & Hybrid" | "Before AI";
 
 export interface ProjectVideo {
+  id?: string;
+  title?: string;
   url: string;
   aspect: "9:16" | "16:9";
 }
@@ -42,7 +44,7 @@ export function getYouTubeEmbedUrl(url: string): string {
       videoId = parsed.searchParams.get("v") || "";
     }
     return videoId
-      ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`
+      ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
       : url;
   } catch {
     return url;
@@ -137,9 +139,45 @@ const NDA_MESSAGE =
   "Due to client confidentiality and active NDA protocols, visual deliverables for this project cannot be publicly displayed at this stage. Full case study and production reels will be published upon official public launch.";
 
 export const PROJECTS: ProjectItem[] = [
-  // Project 1: tomtoc
+  // Project 1: AI Videos
   {
     order: 1,
+    id: "ai-videos",
+    title: "AI Videos",
+    client: "Featured AI & Motion Reel",
+    clientCategory: "AI & Motion",
+    year: "2026",
+    era: "AI & Hybrid",
+    category: "Generative AI & UGC",
+    coverImage: "/projects/AI Videos.png",
+    summary:
+      "Featured AI and motion storytelling reels spanning widescreen 16:9 and vertical 9:16 Shorts formats.",
+    tools: ["Generative AI", "Motion Design", "Adobe Premiere"],
+    videos: [
+      {
+        id: "sample-reel-1",
+        title: "Featured AI & Motion Reel",
+        url: "https://youtu.be/07Z4PodDYWo",
+        aspect: "16:9",
+      },
+      {
+        id: "short-yhacsQWzWAE",
+        title: "AI Short Reel #2",
+        url: "https://youtube.com/shorts/yhacsQWzWAE?feature=share",
+        aspect: "9:16",
+      },
+    ],
+    stills: [],
+    deliverables: [
+      "Featured AI & Motion Reel (16:9)",
+      "AI Short Reel #2 (9:16)",
+      "Generative Visual Direction & Sound Design",
+    ],
+  },
+
+  // Project 2: tomtoc
+  {
+    order: 2,
     id: "tomtoc",
     title: "tomtoc",
     client: "tomtoc",
@@ -186,9 +224,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-  // Project 2: Shining Stone
+  // Project 3: Shining Stone
   {
-    order: 2,
+    order: 3,
     id: "shining-stone",
     title: "Shining Stone",
     client: "Shining Stone (South Africa)",
@@ -224,9 +262,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-  // Project 3: ID Theft Protection
+  // Project 4: ID Theft Protection
   {
-    order: 3,
+    order: 4,
     id: "id-theft-protection",
     title: "ID Theft Protection",
     client: "Enterprise Identity Security",
@@ -252,9 +290,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-  // Project 4: TLS (Confidential / Pre-Launch)
+  // Project 5: TLS (Confidential / Pre-Launch)
   {
-    order: 4,
+    order: 5,
     id: "tls",
     title: "TLS",
     client: "TLS",
@@ -283,9 +321,9 @@ export const PROJECTS: ProjectItem[] = [
     confidentialityMessage: NDA_MESSAGE,
   },
 
-  // Project 5: Cyber Gem Technologies
+  // Project 6: Cyber Gem Technologies
   {
-    order: 5,
+    order: 6,
     id: "cyber-gem-technologies",
     title: "Cyber Gem Technologies",
     client: "Cyber Gem Technologies",
@@ -319,9 +357,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-  // Project 6: University of West London (Confidential / Pre-Launch)
+  // Project 7: University of West London (Confidential / Pre-Launch)
   {
-    order: 6,
+    order: 7,
     id: "university-of-west-london",
     title: "University of West London",
     client: "University of West London (UK)",
@@ -350,9 +388,9 @@ export const PROJECTS: ProjectItem[] = [
     confidentialityMessage: NDA_MESSAGE,
   },
 
-  // Project 7: Albatross Feed
+  // Project 8: Albatross Feed
   {
-    order: 7,
+    order: 8,
     id: "albatross-feed",
     title: "Albatross Feed",
     client: "Albatross Feed",
@@ -384,9 +422,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
 
-  // Project 8: Ministry of Defence (UK) (Confidential / Pre-Launch)
+  // Project 9: Ministry of Defence (UK) (Confidential / Pre-Launch)
   {
-    order: 8,
+    order: 9,
     id: "ministry-of-defence-uk",
     title: "Ministry of Defence (UK)",
     client: "Ministry of Defence (UK)",
@@ -415,9 +453,9 @@ export const PROJECTS: ProjectItem[] = [
     confidentialityMessage: NDA_MESSAGE,
   },
 
-  // Project 9: WinStore
+  // Project 10: WinStore
   {
-    order: 9,
+    order: 10,
     id: "winstore",
     title: "WinStore",
     client: "WinStore",
