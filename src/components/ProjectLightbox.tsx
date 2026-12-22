@@ -192,8 +192,25 @@ function LightboxContent({
   }, [project]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mediaFilter, setMediaFilter] = useState<"all" | "videos" | "stills">(
+    "all"
+  );
   const [shouldAutoplay, setShouldAutoplay] = useState(false);
   const stripItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const videoCount = project.videos.length;
+  const stillCount = project.stills.length;
+  const hasBothTypes = videoCount > 0 && stillCount > 0;
+
+  const filteredStripItems = useMemo(() => {
+    return mediaList
+      .map((item, globalIndex) => ({ item, globalIndex }))
+      .filter(({ item }) => {
+        if (mediaFilter === "videos") return item.kind === "video";
+        if (mediaFilter === "stills") return item.kind === "still";
+        return true;
+      });
+  }, [mediaList, mediaFilter]);
 
   const activeMedia = mediaList[activeIndex] ?? mediaList[0];
   const activeEmbedUrl =
@@ -466,26 +483,78 @@ function LightboxContent({
           {/* Bottom Horizontal Thumbnail Strip */}
           {mediaList.length > 1 && (
             <div className="mt-4">
+              {/* Conditional Mini Filter Tabs (Only when project has BOTH videos and stills) */}
+              {hasBothTypes && (
+                <div
+                  role="tablist"
+                  aria-label="Filter project media by type"
+                  className="mb-3 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] p-1"
+                >
+                  {(
+                    [
+                      { id: "all", label: `All (${mediaList.length})` },
+                      { id: "videos", label: `Videos (${videoCount})` },
+                      { id: "stills", label: `Stills (${stillCount})` },
+                    ] as const
+                  ).map((tab) => {
+                    const isTabActive = mediaFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isTabActive}
+                        onClick={() => {
+                          setMediaFilter(tab.id);
+                          if (
+                            tab.id === "videos" &&
+                            activeMedia?.kind !== "video"
+                          ) {
+                            setActiveIndex(0);
+                          } else if (
+                            tab.id === "stills" &&
+                            activeMedia?.kind !== "still"
+                          ) {
+                            setActiveIndex(videoCount);
+                          }
+                        }}
+                        className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                          isTabActive
+                            ? "bg-orange-500 text-white shadow-[0_4px_14px_rgba(255,85,0,0.35)]"
+                            : "text-white/70 hover:text-white"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <div
                 role="tablist"
                 aria-label="Project videos and still frames"
                 className="flex items-stretch gap-3 overflow-x-auto pb-2"
               >
-                {mediaList.map((item, idx) => {
-                  const isActive = idx === activeIndex;
+                {filteredStripItems.map(({ item, globalIndex }) => {
+                  const isActive = globalIndex === activeIndex;
+                  const showDividerBeforeStill =
+                    mediaFilter === "all" &&
+                    hasBothTypes &&
+                    globalIndex === videoCount;
 
                   if (item.kind === "video") {
                     return (
                       <button
                         key={item.id}
                         ref={(el) => {
-                          stripItemRefs.current[idx] = el;
+                          stripItemRefs.current[globalIndex] = el;
                         }}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => {
-                          setActiveIndex(idx);
+                          setActiveIndex(globalIndex);
                           setShouldAutoplay(true);
                         }}
                         className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
@@ -505,7 +574,7 @@ function LightboxContent({
                             />
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                          <span className="absolute right-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
+                          <span className="absolute right-1.5 top-1.5 rounded border border-orange-400/50 bg-orange-500/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white shadow-sm">
                             {item.aspect}
                           </span>
                           <span className="absolute inset-0 flex items-center justify-center">
@@ -537,48 +606,58 @@ function LightboxContent({
                   }
 
                   return (
-                    <button
+                    <div
                       key={item.id}
-                      ref={(el) => {
-                        stripItemRefs.current[idx] = el;
-                      }}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
-                        isActive
-                          ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
-                          : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
-                      }`}
+                      className="flex shrink-0 items-stretch gap-3"
                     >
-                      <div className="relative aspect-video w-full overflow-hidden bg-black">
-                        <Image
-                          src={item.src}
-                          alt={item.label}
-                          fill
-                          sizes="160px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      {showDividerBeforeStill && (
+                        <div
+                          aria-hidden="true"
+                          className="my-2 w-px shrink-0 self-stretch bg-white/15"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                        <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
-                          <ImageIcon
-                            className="h-2.5 w-2.5 text-[#FF5500]"
-                            aria-hidden="true"
+                      )}
+                      <button
+                        ref={(el) => {
+                          stripItemRefs.current[globalIndex] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveIndex(globalIndex)}
+                        className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
+                          isActive
+                            ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
+                            : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
+                        }`}
+                      >
+                        <div className="relative aspect-video w-full overflow-hidden bg-black">
+                          <Image
+                            src={item.src}
+                            alt={item.label}
+                            fill
+                            sizes="160px"
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
                           />
-                          <span>IMG</span>
-                        </span>
-                      </div>
-                      <div className="px-2.5 py-1.5">
-                        <p
-                          className={`truncate font-mono text-[10px] font-semibold ${
-                            isActive ? "text-white" : "text-white/80"
-                          }`}
-                        >
-                          {item.label}
-                        </p>
-                      </div>
-                    </button>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                          <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded border border-white/15 bg-black/75 px-1.5 py-0.5 font-mono text-[9px] font-medium text-white/75">
+                            <ImageIcon
+                              className="h-2.5 w-2.5 text-white/65"
+                              aria-hidden="true"
+                            />
+                            <span>IMG</span>
+                          </span>
+                        </div>
+                        <div className="px-2.5 py-1.5">
+                          <p
+                            className={`truncate font-mono text-[10px] font-semibold ${
+                              isActive ? "text-white" : "text-white/80"
+                            }`}
+                          >
+                            {item.label}
+                          </p>
+                        </div>
+                      </button>
+                    </div>
                   );
                 })}
               </div>
