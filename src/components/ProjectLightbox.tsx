@@ -131,7 +131,7 @@ export function ProjectLightbox({
       ref={dialogRef}
       closedby="any"
       aria-labelledby={titleId}
-      className="m-auto max-h-[94vh] w-[calc(100vw-1.5rem)] max-w-6xl overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-2xl open:block sm:w-[calc(100vw-3rem)]"
+      className="m-auto max-h-[94vh] w-[calc(100vw-1.5rem)] max-w-7xl overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-2xl open:block sm:w-[calc(100vw-3rem)]"
     >
       {project && (
         <LightboxContent
@@ -437,232 +437,262 @@ function LightboxContent({
             )}
           </div>
 
-          {/* Main Viewer Frame */}
-          <div className="flex items-center justify-center rounded-2xl border border-white/10 bg-black p-2 sm:p-3">
-            {activeMedia?.kind === "video" ? (
-              activeMedia.aspect === "9:16" ? (
-                <div className="relative mx-auto aspect-[9/16] h-[min(75vh,640px)] max-h-[75vh] max-w-full overflow-hidden rounded-xl bg-black shadow-2xl">
-                  <iframe
-                    key={activeEmbedUrl}
-                    src={activeEmbedUrl}
-                    title={`${project.title} — ${activeMedia.label}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                </div>
-              ) : (
-                <div className="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-xl bg-black shadow-2xl">
-                  <iframe
-                    key={activeEmbedUrl}
-                    src={activeEmbedUrl}
-                    title={`${project.title} — ${activeMedia.label}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                </div>
-              )
-            ) : activeMedia?.kind === "still" ? (
-              <div className="relative mx-auto h-[min(58vh,520px)] w-full overflow-hidden rounded-xl bg-[#090909]">
-                <Image
-                  key={activeMedia.src}
-                  src={activeMedia.src}
-                  alt={`${project.title} — ${activeMedia.label}`}
-                  fill
-                  sizes="(max-width: 1200px) 100vw, 1080px"
-                  className="object-contain"
-                  priority
-                />
+          {/* Responsive 2-Column Theater Stage (Desktop Side-by-Side / Mobile Stacked) */}
+          <div className="flex flex-col lg:flex-row lg:items-stretch">
+            {/* Left Column (~72% on Desktop): Large Main Media Stage */}
+            <div
+              className={`min-w-0 ${
+                mediaList.length > 1 ? "lg:w-[72%] lg:pr-5" : "w-full"
+              }`}
+            >
+              <div className="flex items-center justify-center rounded-2xl border border-white/10 bg-black p-2 sm:p-3 lg:h-[min(75vh,640px)]">
+                {activeMedia?.kind === "video" ? (
+                  activeMedia.aspect === "9:16" ? (
+                    <div className="relative mx-auto aspect-[9/16] h-[min(70vh,600px)] max-h-[75vh] max-w-full overflow-hidden rounded-xl bg-black shadow-2xl lg:h-full">
+                      <iframe
+                        key={activeEmbedUrl}
+                        src={activeEmbedUrl}
+                        title={`${project.title} — ${activeMedia.label}`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative mx-auto aspect-video w-full max-h-[75vh] overflow-hidden rounded-xl bg-black shadow-2xl">
+                      <iframe
+                        key={activeEmbedUrl}
+                        src={activeEmbedUrl}
+                        title={`${project.title} — ${activeMedia.label}`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                  )
+                ) : activeMedia?.kind === "still" ? (
+                  <div className="relative mx-auto h-[min(58vh,520px)] max-h-[75vh] w-full overflow-hidden rounded-xl bg-[#090909] lg:h-full">
+                    <Image
+                      key={activeMedia.src}
+                      src={activeMedia.src}
+                      alt={`${project.title} — ${activeMedia.label}`}
+                      fill
+                      sizes="(max-width: 1200px) 100vw, 920px"
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-          </div>
+            </div>
 
-          {/* Bottom Horizontal Thumbnail Strip */}
-          {mediaList.length > 1 && (
-            <div className="mt-4">
-              {/* Conditional Mini Filter Tabs (Only when project has BOTH videos and stills) */}
-              {hasBothTypes && (
+            {/* Right Column (~28% Desktop Sidebar) / Bottom Horizontal Strip (Mobile) */}
+            {mediaList.length > 1 && (
+              <aside
+                aria-label="Media playlist"
+                className="mt-4 flex min-w-0 flex-col lg:mt-0 lg:max-h-[min(75vh,640px)] lg:w-[28%] lg:border-l lg:border-white/10 lg:pl-5"
+              >
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                    Playlist ({mediaList.length})
+                  </span>
+                  {hasBothTypes && (
+                    <span className="font-mono text-[10px] text-white/45">
+                      Videos + Stills
+                    </span>
+                  )}
+                </div>
+
+                {/* Conditional Mini Filter Tabs (Only when project has BOTH videos and stills) */}
+                {hasBothTypes && (
+                  <div
+                    role="tablist"
+                    aria-label="Filter project media by type"
+                    className="mb-3 inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 lg:w-full"
+                  >
+                    {(
+                      [
+                        { id: "all", label: `All (${mediaList.length})` },
+                        { id: "videos", label: `Videos (${videoCount})` },
+                        { id: "stills", label: `Stills (${stillCount})` },
+                      ] as const
+                    ).map((tab) => {
+                      const isTabActive = mediaFilter === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isTabActive}
+                          onClick={() => {
+                            setMediaFilter(tab.id);
+                            if (
+                              tab.id === "videos" &&
+                              activeMedia?.kind !== "video"
+                            ) {
+                              setActiveIndex(0);
+                            } else if (
+                              tab.id === "stills" &&
+                              activeMedia?.kind !== "still"
+                            ) {
+                              setActiveIndex(videoCount);
+                            }
+                          }}
+                          className={`flex-1 rounded-full px-2.5 py-1 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                            isTabActive
+                              ? "bg-orange-500 text-white shadow-[0_4px_14px_rgba(255,85,0,0.35)]"
+                              : "text-white/70 hover:text-white"
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Scrollable Playlist: Horizontal on < lg, Vertical on lg+ */}
                 <div
                   role="tablist"
-                  aria-label="Filter project media by type"
-                  className="mb-3 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] p-1"
+                  aria-label="Project videos and still frames"
+                  className="flex items-stretch gap-3 overflow-x-auto pb-2 lg:flex-col lg:gap-2.5 lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0 lg:pr-1"
                 >
-                  {(
-                    [
-                      { id: "all", label: `All (${mediaList.length})` },
-                      { id: "videos", label: `Videos (${videoCount})` },
-                      { id: "stills", label: `Stills (${stillCount})` },
-                    ] as const
-                  ).map((tab) => {
-                    const isTabActive = mediaFilter === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isTabActive}
-                        onClick={() => {
-                          setMediaFilter(tab.id);
-                          if (
-                            tab.id === "videos" &&
-                            activeMedia?.kind !== "video"
-                          ) {
-                            setActiveIndex(0);
-                          } else if (
-                            tab.id === "stills" &&
-                            activeMedia?.kind !== "still"
-                          ) {
-                            setActiveIndex(videoCount);
-                          }
-                        }}
-                        className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                          isTabActive
-                            ? "bg-orange-500 text-white shadow-[0_4px_14px_rgba(255,85,0,0.35)]"
-                            : "text-white/70 hover:text-white"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+                  {filteredStripItems.map(({ item, globalIndex }) => {
+                    const isActive = globalIndex === activeIndex;
+                    const showDividerBeforeStill =
+                      mediaFilter === "all" &&
+                      hasBothTypes &&
+                      globalIndex === videoCount;
 
-              <div
-                role="tablist"
-                aria-label="Project videos and still frames"
-                className="flex items-stretch gap-3 overflow-x-auto pb-2"
-              >
-                {filteredStripItems.map(({ item, globalIndex }) => {
-                  const isActive = globalIndex === activeIndex;
-                  const showDividerBeforeStill =
-                    mediaFilter === "all" &&
-                    hasBothTypes &&
-                    globalIndex === videoCount;
+                    if (item.kind === "video") {
+                      return (
+                        <button
+                          key={item.id}
+                          ref={(el) => {
+                            stripItemRefs.current[globalIndex] = el;
+                          }}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => {
+                            setActiveIndex(globalIndex);
+                            setShouldAutoplay(true);
+                          }}
+                          className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 lg:w-full lg:flex-row lg:items-center lg:gap-3 lg:p-1.5 ${
+                            isActive
+                              ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
+                              : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
+                          }`}
+                        >
+                          <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-black lg:w-28 lg:rounded-lg">
+                            {item.thumbnailUrl && (
+                              <Image
+                                src={item.thumbnailUrl}
+                                alt={item.label}
+                                fill
+                                sizes="160px"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            )}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                            <span className="absolute right-1.5 top-1.5 rounded border border-orange-400/50 bg-orange-500/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white shadow-sm">
+                              {item.aspect}
+                            </span>
+                            <span className="absolute inset-0 flex items-center justify-center">
+                              <span
+                                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-sm transition-transform group-hover:scale-110 ${
+                                  isActive
+                                    ? "border-orange-500 bg-orange-500 text-white"
+                                    : "border-white/30 bg-black/65 text-white"
+                                }`}
+                              >
+                                <Play
+                                  className="ml-0.5 h-3 w-3 fill-current"
+                                  aria-hidden="true"
+                                />
+                              </span>
+                            </span>
+                          </div>
+                          <div className="min-w-0 flex-1 px-2.5 py-1.5 lg:px-0 lg:py-0">
+                            <p
+                              className={`truncate font-mono text-[10px] font-semibold lg:text-[11px] ${
+                                isActive ? "text-white" : "text-white/85"
+                              }`}
+                            >
+                              {item.label}
+                            </p>
+                            <p className="mt-0.5 hidden font-mono text-[9px] uppercase tracking-[0.12em] text-orange-400 lg:block">
+                              {item.aspect} Video
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    }
 
-                  if (item.kind === "video") {
                     return (
-                      <button
+                      <div
                         key={item.id}
-                        ref={(el) => {
-                          stripItemRefs.current[globalIndex] = el;
-                        }}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => {
-                          setActiveIndex(globalIndex);
-                          setShouldAutoplay(true);
-                        }}
-                        className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
-                          isActive
-                            ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
-                            : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
-                        }`}
+                        className="flex shrink-0 items-stretch gap-3 lg:w-full lg:flex-col lg:gap-2.5"
                       >
-                        <div className="relative aspect-video w-full overflow-hidden bg-black">
-                          {item.thumbnailUrl && (
+                        {showDividerBeforeStill && (
+                          <div
+                            aria-hidden="true"
+                            className="my-2 w-px shrink-0 self-stretch bg-white/15 lg:my-0.5 lg:h-px lg:w-full"
+                          />
+                        )}
+                        <button
+                          ref={(el) => {
+                            stripItemRefs.current[globalIndex] = el;
+                          }}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setActiveIndex(globalIndex)}
+                          className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 lg:w-full lg:flex-row lg:items-center lg:gap-3 lg:p-1.5 ${
+                            isActive
+                              ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
+                              : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
+                          }`}
+                        >
+                          <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-black lg:w-28 lg:rounded-lg">
                             <Image
-                              src={item.thumbnailUrl}
+                              src={item.src}
                               alt={item.label}
                               fill
                               sizes="160px"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                          )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                          <span className="absolute right-1.5 top-1.5 rounded border border-orange-400/50 bg-orange-500/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white shadow-sm">
-                            {item.aspect}
-                          </span>
-                          <span className="absolute inset-0 flex items-center justify-center">
-                            <span
-                              className={`inline-flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-sm transition-transform group-hover:scale-110 ${
-                                isActive
-                                  ? "border-orange-500 bg-orange-500 text-white"
-                                  : "border-white/30 bg-black/65 text-white"
-                              }`}
-                            >
-                              <Play
-                                className="ml-0.5 h-3 w-3 fill-current"
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                            <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded border border-white/15 bg-black/75 px-1.5 py-0.5 font-mono text-[9px] font-medium text-white/75">
+                              <ImageIcon
+                                className="h-2.5 w-2.5 text-white/65"
                                 aria-hidden="true"
                               />
+                              <span>IMG</span>
                             </span>
-                          </span>
-                        </div>
-                        <div className="px-2.5 py-1.5">
-                          <p
-                            className={`truncate font-mono text-[10px] font-semibold ${
-                              isActive ? "text-white" : "text-white/80"
-                            }`}
-                          >
-                            {item.label}
-                          </p>
-                        </div>
-                      </button>
+                          </div>
+                          <div className="min-w-0 flex-1 px-2.5 py-1.5 lg:px-0 lg:py-0">
+                            <p
+                              className={`truncate font-mono text-[10px] font-semibold lg:text-[11px] ${
+                                isActive ? "text-white" : "text-white/85"
+                              }`}
+                            >
+                              {item.label}
+                            </p>
+                            <p className="mt-0.5 hidden font-mono text-[9px] uppercase tracking-[0.12em] text-white/50 lg:block">
+                              Still Frame
+                            </p>
+                          </div>
+                        </button>
+                      </div>
                     );
-                  }
-
-                  return (
-                    <div
-                      key={item.id}
-                      className="flex shrink-0 items-stretch gap-3"
-                    >
-                      {showDividerBeforeStill && (
-                        <div
-                          aria-hidden="true"
-                          className="my-2 w-px shrink-0 self-stretch bg-white/15"
-                        />
-                      )}
-                      <button
-                        ref={(el) => {
-                          stripItemRefs.current[globalIndex] = el;
-                        }}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveIndex(globalIndex)}
-                        className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
-                          isActive
-                            ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
-                            : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
-                        }`}
-                      >
-                        <div className="relative aspect-video w-full overflow-hidden bg-black">
-                          <Image
-                            src={item.src}
-                            alt={item.label}
-                            fill
-                            sizes="160px"
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                          <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded border border-white/15 bg-black/75 px-1.5 py-0.5 font-mono text-[9px] font-medium text-white/75">
-                            <ImageIcon
-                              className="h-2.5 w-2.5 text-white/65"
-                              aria-hidden="true"
-                            />
-                            <span>IMG</span>
-                          </span>
-                        </div>
-                        <div className="px-2.5 py-1.5">
-                          <p
-                            className={`truncate font-mono text-[10px] font-semibold ${
-                              isActive ? "text-white" : "text-white/80"
-                            }`}
-                          >
-                            {item.label}
-                          </p>
-                        </div>
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                  })}
+                </div>
+              </aside>
+            )}
+          </div>
         </div>
       )}
 
