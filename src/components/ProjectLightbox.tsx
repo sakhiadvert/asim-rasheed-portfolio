@@ -14,7 +14,11 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { getYouTubeEmbedUrl, type ProjectItem } from "@/data/portfolio";
+import {
+  getYouTubeEmbedUrl,
+  getYouTubeThumbnailUrl,
+  type ProjectItem,
+} from "@/data/portfolio";
 
 interface ProjectLightboxProps {
   project: ProjectItem | null;
@@ -29,7 +33,7 @@ type MediaEntry =
       id: string;
       label: string;
       url: string;
-      embedUrl: string;
+      thumbnailUrl: string;
       aspect: "9:16" | "16:9";
     }
   | {
@@ -173,7 +177,7 @@ function LightboxContent({
       id: v.id || `video-${i}`,
       label: v.title || `Video ${String(i + 1).padStart(2, "0")}`,
       url: v.url,
-      embedUrl: getYouTubeEmbedUrl(v.url),
+      thumbnailUrl: getYouTubeThumbnailUrl(v.url),
       aspect: v.aspect,
     }));
 
@@ -188,9 +192,14 @@ function LightboxContent({
   }, [project]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
   const stripItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeMedia = mediaList[activeIndex] ?? mediaList[0];
+  const activeEmbedUrl =
+    activeMedia?.kind === "video"
+      ? getYouTubeEmbedUrl(activeMedia.url, shouldAutoplay)
+      : "";
   const isAIHybrid = project.era === "AI & Hybrid";
 
   // Keyboard Left / Right navigation:
@@ -200,6 +209,7 @@ function LightboxContent({
       if (e.key === "ArrowLeft") {
         e.preventDefault();
         if (mediaList.length > 1) {
+          setShouldAutoplay(true);
           setActiveIndex(
             (prev) => (prev - 1 + mediaList.length) % mediaList.length
           );
@@ -209,6 +219,7 @@ function LightboxContent({
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         if (mediaList.length > 1) {
+          setShouldAutoplay(true);
           setActiveIndex((prev) => (prev + 1) % mediaList.length);
         } else if (hasMultipleProjects) {
           onNextProject();
@@ -228,10 +239,14 @@ function LightboxContent({
     });
   }, [activeIndex, mediaList.length]);
 
-  const goPrevMedia = () =>
+  const goPrevMedia = () => {
+    setShouldAutoplay(true);
     setActiveIndex((prev) => (prev - 1 + mediaList.length) % mediaList.length);
-  const goNextMedia = () =>
+  };
+  const goNextMedia = () => {
+    setShouldAutoplay(true);
     setActiveIndex((prev) => (prev + 1) % mediaList.length);
+  };
 
   return (
     <div className="flex flex-col">
@@ -409,10 +424,10 @@ function LightboxContent({
           <div className="flex items-center justify-center rounded-2xl border border-white/10 bg-black p-2 sm:p-3">
             {activeMedia?.kind === "video" ? (
               activeMedia.aspect === "9:16" ? (
-                <div className="relative mx-auto aspect-[9/16] h-[min(72vh,640px)] max-h-[80vh] max-w-full overflow-hidden rounded-xl bg-black shadow-2xl">
+                <div className="relative mx-auto aspect-[9/16] h-[min(75vh,640px)] max-h-[75vh] max-w-full overflow-hidden rounded-xl bg-black shadow-2xl">
                   <iframe
-                    key={activeMedia.embedUrl}
-                    src={activeMedia.embedUrl}
+                    key={activeEmbedUrl}
+                    src={activeEmbedUrl}
                     title={`${project.title} — ${activeMedia.label}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -423,8 +438,8 @@ function LightboxContent({
               ) : (
                 <div className="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-xl bg-black shadow-2xl">
                   <iframe
-                    key={activeMedia.embedUrl}
-                    src={activeMedia.embedUrl}
+                    key={activeEmbedUrl}
+                    src={activeEmbedUrl}
                     title={`${project.title} — ${activeMedia.label}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -448,13 +463,13 @@ function LightboxContent({
             ) : null}
           </div>
 
-          {/* Unified Horizontal Media Strip / Switcher */}
+          {/* Bottom Horizontal Thumbnail Strip */}
           {mediaList.length > 1 && (
             <div className="mt-4">
               <div
                 role="tablist"
                 aria-label="Project videos and still frames"
-                className="flex items-center gap-2.5 overflow-x-auto pb-1.5"
+                className="flex items-stretch gap-3 overflow-x-auto pb-2"
               >
                 {mediaList.map((item, idx) => {
                   const isActive = idx === activeIndex;
@@ -469,27 +484,54 @@ function LightboxContent({
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setActiveIndex(idx)}
-                        className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-[11px] transition-all ${
+                        onClick={() => {
+                          setActiveIndex(idx);
+                          setShouldAutoplay(true);
+                        }}
+                        className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
                           isActive
-                            ? "border-[#FF5500] bg-[#FF5500] text-white shadow-[0_6px_18px_rgba(255,85,0,0.4)]"
-                            : "border-white/15 bg-white/[0.06] text-white/80 hover:border-[#FF5500]/60 hover:text-white"
+                            ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
+                            : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
                         }`}
                       >
-                        <Play
-                          className="h-3 w-3 fill-current"
-                          aria-hidden="true"
-                        />
-                        <span className="font-semibold">{item.label}</span>
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[9px] ${
-                            isActive
-                              ? "bg-black/25 text-white"
-                              : "bg-white/10 text-white/70"
-                          }`}
-                        >
-                          {item.aspect}
-                        </span>
+                        <div className="relative aspect-video w-full overflow-hidden bg-black">
+                          {item.thumbnailUrl && (
+                            <Image
+                              src={item.thumbnailUrl}
+                              alt={item.label}
+                              fill
+                              sizes="160px"
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                          <span className="absolute right-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
+                            {item.aspect}
+                          </span>
+                          <span className="absolute inset-0 flex items-center justify-center">
+                            <span
+                              className={`inline-flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-sm transition-transform group-hover:scale-110 ${
+                                isActive
+                                  ? "border-orange-500 bg-orange-500 text-white"
+                                  : "border-white/30 bg-black/65 text-white"
+                              }`}
+                            >
+                              <Play
+                                className="ml-0.5 h-3 w-3 fill-current"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </span>
+                        </div>
+                        <div className="px-2.5 py-1.5">
+                          <p
+                            className={`truncate font-mono text-[10px] font-semibold ${
+                              isActive ? "text-white" : "text-white/80"
+                            }`}
+                          >
+                            {item.label}
+                          </p>
+                        </div>
                       </button>
                     );
                   }
@@ -504,28 +546,38 @@ function LightboxContent({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveIndex(idx)}
-                      className={`group flex shrink-0 items-center gap-2 rounded-xl border p-1.5 pr-3 font-mono text-[11px] transition-all ${
+                      className={`group flex w-36 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-all sm:w-40 ${
                         isActive
-                          ? "border-[#FF5500] bg-[#FF5500]/20 text-white shadow-[0_6px_18px_rgba(255,85,0,0.28)]"
-                          : "border-white/15 bg-white/[0.06] text-white/80 hover:border-[#FF5500]/60 hover:text-white"
+                          ? "border-orange-500 bg-orange-500/15 shadow-[0_0_20px_rgba(255,85,0,0.45)]"
+                          : "border-white/15 bg-white/[0.05] hover:border-orange-500/60"
                       }`}
                     >
-                      <span className="relative h-8 w-8 overflow-hidden rounded-lg bg-black">
+                      <div className="relative aspect-video w-full overflow-hidden bg-black">
                         <Image
                           src={item.src}
                           alt={item.label}
                           fill
-                          sizes="32px"
-                          className="object-cover"
+                          sizes="160px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-semibold">
-                        <ImageIcon
-                          className="h-3 w-3 text-[#FF5500]"
-                          aria-hidden="true"
-                        />
-                        <span>{item.label}</span>
-                      </span>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                        <span className="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
+                          <ImageIcon
+                            className="h-2.5 w-2.5 text-[#FF5500]"
+                            aria-hidden="true"
+                          />
+                          <span>IMG</span>
+                        </span>
+                      </div>
+                      <div className="px-2.5 py-1.5">
+                        <p
+                          className={`truncate font-mono text-[10px] font-semibold ${
+                            isActive ? "text-white" : "text-white/80"
+                          }`}
+                        >
+                          {item.label}
+                        </p>
+                      </div>
                     </button>
                   );
                 })}

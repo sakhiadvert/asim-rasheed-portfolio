@@ -32,23 +32,34 @@ export interface ProjectItem {
   confidentialityMessage?: string;
 }
 
-export function getYouTubeEmbedUrl(url: string): string {
+export function getYouTubeVideoId(url: string): string {
   try {
     const parsed = new URL(url);
-    let videoId = "";
     if (parsed.hostname.includes("youtu.be")) {
-      videoId = parsed.pathname.replace(/^\//, "").split("/")[0] || "";
-    } else if (parsed.pathname.startsWith("/shorts/")) {
-      videoId = parsed.pathname.replace("/shorts/", "").split("/")[0] || "";
-    } else {
-      videoId = parsed.searchParams.get("v") || "";
+      return parsed.pathname.replace(/^\//, "").split("/")[0] || "";
     }
-    return videoId
-      ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
-      : url;
+    if (parsed.pathname.startsWith("/shorts/")) {
+      return parsed.pathname.replace("/shorts/", "").split("/")[0] || "";
+    }
+    if (parsed.pathname.startsWith("/embed/")) {
+      return parsed.pathname.replace("/embed/", "").split("/")[0] || "";
+    }
+    return parsed.searchParams.get("v") || "";
   } catch {
-    return url;
+    return "";
   }
+}
+
+export function getYouTubeEmbedUrl(url: string, autoplay = false): string {
+  const videoId = getYouTubeVideoId(url);
+  return videoId
+    ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=${autoplay ? 1 : 0}&rel=0&modestbranding=1`
+    : url;
+}
+
+export function getYouTubeThumbnailUrl(url: string): string {
+  const videoId = getYouTubeVideoId(url);
+  return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "";
 }
 
 export const CLIENTS: string[] = [
