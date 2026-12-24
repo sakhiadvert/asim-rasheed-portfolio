@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, UserCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles, UserCheck } from "lucide-react";
 import { FLAGSHIP_METRICS, OPERATOR_CALLOUT } from "@/data/aiNewsroom";
 
 export function FlagshipNewsroomCard() {
@@ -98,21 +98,51 @@ export function FlagshipNewsroomCard() {
           })}
         </div>
 
-        {/* Interactive Case Study CTA */}
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <Link
-            href="/projects/ai-digital-newsroom"
-            className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,85,0,0.32)] transition-all hover:bg-[#e34b00] hover:shadow-[0_14px_34px_rgba(255,85,0,0.44)] active:scale-[0.98]"
-          >
-            <span>Explore Interactive Case Study</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            Includes Live 13-Stage Pipeline Demo
-          </span>
+        {/* Interactive Case Study & YouTube Channel CTA Row */}
+        <div className="mt-7 flex flex-wrap items-start gap-10">
+          {/* Group 1: Interactive Case Study */}
+          <div className="flex flex-col items-start">
+            <Link
+              href="/projects/ai-digital-newsroom"
+              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#FF5500] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,85,0,0.32)] transition-all hover:bg-[#e34b00] hover:shadow-[0_14px_34px_rgba(255,85,0,0.44)] active:scale-[0.98]"
+            >
+              <span>Explore Interactive Case Study</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+            <p className="mt-2.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+              INCLUDES LIVE 13-STAGE PIPELINE DEMO
+            </p>
+          </div>
+
+          {/* Group 2: Daily AI Videos on YouTube */}
+          <div className="flex flex-col items-start">
+            <a
+              href="https://www.youtube.com/@AlbatrossFeed"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/yt inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#121215] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-[#FF5500] hover:text-[#FF5500] active:scale-[0.98]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                className="h-4 w-4 text-[#FF5500]"
+              >
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span>Watch Daily AI Videos</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover/yt:translate-x-0.5 group-hover/yt:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            <p className="mt-2.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+              PUBLISHED DAILY ON @ALBATROSSFEED • YOUTUBE
+            </p>
+          </div>
         </div>
       </div>
     </motion.article>

@@ -423,43 +423,9 @@ export const PROJECTS: ProjectItem[] = [
     confidentialityMessage: NDA_MESSAGE,
   },
 
-  // Project 8: Albatross Feed
+  // Project 8: Ministry of Defence (UK) (Confidential / Pre-Launch)
   {
     order: 8,
-    id: "albatross-feed",
-    title: "Albatross Feed",
-    client: "Albatross Feed",
-    clientCategory: "AI Storytelling & Documentary Shorts",
-    year: "2025",
-    era: "AI & Hybrid",
-    category: "Generative AI & UGC",
-    coverImage: "/projects/Albtross Feed.jpeg",
-    summary:
-      "End-to-end AI-assisted narrative shorts blending script ideation, neural voice synthesis, custom sound design, and editorial pacing.",
-    tools: [
-      "Claude Code",
-      "Gemini",
-      "ElevenLabs",
-      "Sound Forge",
-      "Adobe Premiere",
-    ],
-    videos: [
-      { url: "https://youtube.com/shorts/2MSOHHBR1_c", aspect: "9:16" },
-      { url: "https://youtube.com/shorts/yHkvHHjydFQ", aspect: "9:16" },
-      { url: "https://youtube.com/shorts/wZzkbVZKilU", aspect: "9:16" },
-      { url: "https://youtube.com/shorts/VyqL8Js6hMA", aspect: "9:16" },
-    ],
-    stills: [],
-    deliverables: [
-      "4 AI Documentary Shorts (9:16)",
-      "Neural Voiceover & Sound Design",
-      "Automated Script-to-Edit Pipeline",
-    ],
-  },
-
-  // Project 9: Ministry of Defence (UK) (Confidential / Pre-Launch)
-  {
-    order: 9,
     id: "ministry-of-defence-uk",
     title: "Ministry of Defence (UK)",
     client: "Ministry of Defence (UK)",
@@ -488,9 +454,9 @@ export const PROJECTS: ProjectItem[] = [
     confidentialityMessage: NDA_MESSAGE,
   },
 
-  // Project 10: WinStore
+  // Project 9: WinStore
   {
-    order: 10,
+    order: 9,
     id: "winstore",
     title: "WinStore",
     client: "WinStore",
