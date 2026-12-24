@@ -166,6 +166,12 @@ export const PROJECTS: ProjectItem[] = [
     tools: ["Generative AI", "Motion Design", "Adobe Premiere"],
     videos: [
       {
+        id: "yt-ai-featured-1",
+        title: "Featured AI Reel",
+        url: "https://youtu.be/X0DEj8PaDPs",
+        aspect: "16:9",
+      },
+      {
         id: "sample-reel-1",
         title: "Featured AI & Motion Reel",
         url: "https://youtu.be/07Z4PodDYWo",
@@ -198,7 +204,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stills: [],
     deliverables: [
-      "Featured AI & Motion Reel (16:9)",
+      "2 Widescreen AI & Motion Reels (16:9)",
       "4 Vertical AI Shorts Reels (9:16)",
       "Generative Visual Direction & Sound Design",
     ],
