@@ -456,8 +456,8 @@ export default function ContactPage() {
 
             <div className="mt-4">
               <a
-                href="/Asim-Rasheed-Resume.pdf"
-                download="Asim-Rasheed-Resume.pdf"
+                href="/Asim_Rasheed_Resume_Updated.pdf"
+                download="Asim_Rasheed_Resume_Updated.pdf"
                 className="group flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5 transition-colors hover:border-[#FF5500]"
               >
                 <div className="flex items-center gap-3.5">

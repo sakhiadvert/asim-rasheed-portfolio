@@ -47,8 +47,8 @@ export default function AboutPage() {
 
           <div className="mt-8 flex flex-wrap gap-3.5">
             <a
-              href="/Asim-Rasheed-Resume.pdf"
-              download="Asim-Rasheed-Resume.pdf"
+              href="/Asim_Rasheed_Resume_Updated.pdf"
+              download="Asim_Rasheed_Resume_Updated.pdf"
               className="inline-flex items-center gap-2 rounded-full bg-[#FF5500] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#e34b00]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

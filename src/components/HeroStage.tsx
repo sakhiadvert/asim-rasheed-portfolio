@@ -489,8 +489,8 @@ export function HeroStage() {
           </Link>
 
           <a
-            href="/Asim-Rasheed-Resume.pdf"
-            download="Asim-Rasheed-Resume.pdf"
+            href="/Asim_Rasheed_Resume_Updated.pdf"
+            download="Asim_Rasheed_Resume_Updated.pdf"
             className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-7 py-3.5 text-sm font-semibold text-[var(--text)] transition-all hover:border-[#FF5500] hover:text-[#FF5500] active:scale-[0.98]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
