@@ -28,8 +28,8 @@ export function FlagshipNewsroomCard() {
         className="bg-studio-grid pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_at_top_right,black_25%,transparent_75%)]"
       />
 
-      {/* Clean Single-Column Layout */}
-      <div className="relative max-w-4xl">
+      {/* Clean Full-Width Layout */}
+      <div className="relative">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FF5500]/50 bg-[#FF5500]/12 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF5500]">
@@ -50,27 +50,56 @@ export function FlagshipNewsroomCard() {
           End-to-End AI News Intelligence, Editorial &amp; Multimedia Automation System
         </p>
 
-        {/* Signature Highlight Callout */}
-        <div className="mt-5 rounded-2xl border border-[#FF5500]/35 border-l-4 border-l-[#FF5500] bg-gradient-to-r from-[#FF5500]/12 via-[#FF5500]/5 to-transparent p-4 sm:p-5">
-          <div className="flex items-start gap-3.5">
-            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF5500] text-white shadow-[0_6px_16px_rgba(255,85,0,0.3)]">
-              <UserCheck className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="font-display text-base font-bold leading-snug text-[var(--text)] sm:text-xl">
-                A full-scale digital newsroom engineered to be operated by a
-                single person, even part-time.
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                With AI automating news graphics, video editing, 2D/3D
-                animations, and documentaries.
-              </p>
+        {/* Signature Highlight Callout + Live YouTube Proof Row */}
+        <div className="my-4 flex flex-col items-stretch gap-4 lg:flex-row">
+          <div className="flex-1 rounded-2xl border border-[#FF5500]/35 border-l-4 border-l-[#FF5500] bg-gradient-to-r from-[#FF5500]/12 via-[#FF5500]/5 to-transparent p-4 sm:p-5">
+            <div className="flex items-start gap-3.5">
+              <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FF5500] text-white shadow-[0_6px_16px_rgba(255,85,0,0.3)]">
+                <UserCheck className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-display text-base font-bold leading-snug text-[var(--text)] sm:text-xl">
+                  A full-scale digital newsroom engineered to be operated by a
+                  single person, even part-time.
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                  With AI automating news graphics, video editing, 2D/3D
+                  animations, and documentaries.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex w-full shrink-0 flex-col justify-center rounded-xl border border-orange-500/20 bg-zinc-900/60 px-5 py-4 lg:w-[320px]">
+            <div className="mb-2 flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"
+                aria-hidden="true"
+              />
+              <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400/90">
+                LIVE YOUTUBE PROOF • @ALBATROSSFEED
+              </span>
+            </div>
+            <div className="flex items-center gap-6">
+              <div>
+                <p className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  1M+
+                </p>
+                <p className="text-xs text-zinc-400">Views (15 Days)</p>
+              </div>
+              <div className="h-8 w-px shrink-0 bg-zinc-800" aria-hidden="true" />
+              <div>
+                <p className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  7,000+
+                </p>
+                <p className="text-xs text-zinc-400">Watch Hours (15 Days)</p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Metric Pills */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {FLAGSHIP_METRICS.map((metric) => {
             const isOperatorBadge = metric === OPERATOR_CALLOUT.badge;
             const isVisualAIBadge = metric === "2D/3D & Documentary AI";
