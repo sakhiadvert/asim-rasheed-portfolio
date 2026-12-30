@@ -487,6 +487,99 @@ export const PROJECTS: ProjectItem[] = [
       "Multi-Format Motion Toolkit",
     ],
   },
+
+  // Project 10: Ministry of Justice (Confidential / Pre-Launch)
+  {
+    order: 10,
+    id: "ministry-of-justice",
+    title: "Ministry of Justice",
+    client: "Ministry of Justice (UK)",
+    clientCategory: "Institutional Visual & Motion Production",
+    year: "2023",
+    era: "Before AI",
+    category: "Broadcast & Brand",
+    coverImage: "/projects/Ministry of Justice.png",
+    summary:
+      "Visual design and motion production deliverables created for Ministry of Justice (UK) initiatives.",
+    tools: [
+      "Adobe After Effects",
+      "Adobe Premiere",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "3D Blender",
+    ],
+    videos: [],
+    stills: [],
+    deliverables: [
+      "Protected Institutional Visual Deliverables",
+      "Pre-Launch Motion & 3D Graphics",
+      "Restricted under Active Client NDA",
+    ],
+    isConfidential: true,
+    confidentialityMessage: NDA_MESSAGE,
+  },
+
+  // Project 11: International School of Musicians (Confidential / Pre-Launch)
+  {
+    order: 11,
+    id: "international-school-of-musicians",
+    title: "International School of Musicians",
+    client: "International School of Musicians (UK)",
+    clientCategory: "Education Visual & Motion Production",
+    year: "2024",
+    era: "Before AI",
+    category: "Broadcast & Brand",
+    coverImage: "/projects/International School of Musicians.png",
+    summary:
+      "Visual design and motion production deliverables developed for International School of Musicians (UK).",
+    tools: [
+      "Adobe After Effects",
+      "Adobe Premiere",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "3D Blender",
+    ],
+    videos: [],
+    stills: [],
+    deliverables: [
+      "Protected Educational Visual Deliverables",
+      "Pre-Launch Motion & Brand Graphics",
+      "Restricted under Active Client NDA",
+    ],
+    isConfidential: true,
+    confidentialityMessage: NDA_MESSAGE,
+  },
+
+  // Project 12: Barts Health NHS Trust (Confidential / Pre-Launch)
+  {
+    order: 12,
+    id: "barts-health-nhs-trust",
+    title: "Barts Health NHS Trust",
+    client: "Barts Health NHS Trust (UK)",
+    clientCategory: "Healthcare Visual & Motion Production",
+    year: "2024",
+    era: "Before AI",
+    category: "Broadcast & Brand",
+    coverImage: "/projects/Barts Health NHS Trust.png",
+    summary:
+      "Visual design and motion production deliverables produced for Barts Health NHS Trust (UK) initiatives.",
+    tools: [
+      "Adobe After Effects",
+      "Adobe Premiere",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "3D Blender",
+    ],
+    videos: [],
+    stills: [],
+    deliverables: [
+      "Protected Healthcare Visual Deliverables",
+      "Pre-Launch Motion & Explainer Graphics",
+      "Restricted under Active Client NDA",
+    ],
+    isConfidential: true,
+    confidentialityMessage: NDA_MESSAGE,
+  },
 ];
 
 export const THREE_D_SHOWCASE = {
