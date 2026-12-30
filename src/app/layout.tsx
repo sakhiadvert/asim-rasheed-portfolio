@@ -45,6 +45,10 @@ export const metadata: Metadata = {
   title: "ASIM RASHEED",
   description:
     "Portfolio of Asim Rasheed, Visual Designer with 15+ years of experience across Motion Design, 3D Production, Broadcast Branding, UI/UX Systems, and Generative AI.",
+  icons: {
+    icon: [{ url: "/favicon.webp", type: "image/webp" }],
+    apple: [{ url: "/favicon.webp", type: "image/webp" }],
+  },
 };
 
 const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(s==="light"||s==="dark")?s:"light dark";}catch(e){}})();`;

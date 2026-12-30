@@ -160,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     era: "AI & Hybrid",
     category: "Generative AI & UGC",
-    coverImage: "/projects/AI Videos.png",
+    coverImage: "/projects/AI Videos.webp",
     summary:
       "Featured AI and motion storytelling reels spanning widescreen 16:9 and vertical 9:16 Shorts formats.",
     tools: ["Generative AI", "Motion Design", "Adobe Premiere"],
@@ -220,7 +220,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2023",
     era: "Before AI",
     category: "Motion & 3D",
-    coverImage: "/projects/tomtoc.jpeg",
+    coverImage: "/projects/tomtoc.webp",
     summary:
       "Precision product motion graphics, commercial edits, and campaign visuals crafted for tomtoc's everyday carry and travel gear lineup.",
     tools: [
@@ -269,7 +269,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025",
     era: "AI & Hybrid",
     category: "Generative AI & UGC",
-    coverImage: "/projects/Shining Stone.png",
+    coverImage: "/projects/Shining Stone.webp",
     summary:
       "AI-accelerated luxury jewelry campaign combining generative visual storytelling, dynamic product reels, and editorial still look-dev.",
     tools: ["Google Flow", "Adobe Premiere"],
@@ -307,7 +307,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2023",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/mastercard.jpeg?v=2",
+    coverImage: "/projects/mastercard.webp?v=2",
     summary:
       "Broadcast-grade motion design and kinetic explainer animation produced for an enterprise ID Theft Protection campaign.",
     tools: [
@@ -335,7 +335,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2024",
     era: "Before AI",
     category: "Motion & 3D",
-    coverImage: "/projects/TLS.jpeg",
+    coverImage: "/projects/TLS.webp",
     summary:
       "3D and motion design production crafted for TLS across digital and brand touchpoints.",
     tools: [
@@ -366,7 +366,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025",
     era: "AI & Hybrid",
     category: "Motion & 3D",
-    coverImage: "/projects/Cyber Gem.jpeg",
+    coverImage: "/projects/Cyber Gem.webp",
     summary:
       "High-impact digital brand motion series built with generative visual workflows, custom compositing, and sharp social-first editing.",
     tools: [
@@ -402,7 +402,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2024",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/University of west london.jpeg",
+    coverImage: "/projects/University of west london.webp",
     summary:
       "Visual motion and 3D design deliverables developed for University of West London.",
     tools: [
@@ -433,7 +433,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2023",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/Ministry of defence.jpeg",
+    coverImage: "/projects/Ministry of defence.webp",
     summary:
       "Structured motion graphics and 3D visual craft produced for Ministry of Defence (UK) initiatives.",
     tools: [
@@ -464,7 +464,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2023",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/WinStore.jpeg",
+    coverImage: "/projects/WinStore.webp",
     summary:
       "Multi-format promotional campaign spanning widescreen commercials and vertical social ads for retail and delivery services.",
     tools: [
@@ -498,7 +498,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2023",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/Ministry of Justice.png",
+    coverImage: "/projects/Ministry of Justice.webp",
     summary:
       "Visual design and motion production deliverables created for Ministry of Justice (UK) initiatives.",
     tools: [
@@ -529,7 +529,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2024",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/International School of Musicians.png",
+    coverImage: "/projects/International School of Musicians.webp",
     summary:
       "Visual design and motion production deliverables developed for International School of Musicians (UK).",
     tools: [
@@ -560,7 +560,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2024",
     era: "Before AI",
     category: "Broadcast & Brand",
-    coverImage: "/projects/Barts Health NHS Trust.png",
+    coverImage: "/projects/Barts Health NHS Trust.webp",
     summary:
       "Visual design and motion production deliverables produced for Barts Health NHS Trust (UK) initiatives.",
     tools: [
